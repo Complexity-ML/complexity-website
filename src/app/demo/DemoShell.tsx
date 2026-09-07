@@ -72,7 +72,7 @@ export function DemoShell() {
   const requestedMode = parseMode(searchParams.get("model")) ?? DEFAULT_MODE;
   const chat = useChat(requestedMode);
   const convos = useConversations(userId);
-  const sourceAgent = useSourceAgent(AGENT_MODE_ENABLED);
+  const sourceAgent = useSourceAgent(AGENT_MODE_ENABLED && chat.mode !== "TR-MoE-v2");
   const { labels: modelLabels } = useModelMetadata();
   const v2Health = useEndpointHealth(ENDPOINTS["TR-MoE-v2"], MAINTENANCE["TR-MoE-v2"]);
   const v1Health = useEndpointHealth(ENDPOINTS["TR-MoE-v1"], MAINTENANCE["TR-MoE-v1"]);
@@ -127,7 +127,7 @@ export function DemoShell() {
         kind: "system" as const,
         active: event.active,
       })));
-    if (AGENT_MODE_ENABLED && sourceAgent.subagentEnabled) {
+    if (AGENT_MODE_ENABLED && chat.mode !== "TR-MoE-v2" && sourceAgent.subagentEnabled) {
       events.unshift({
         id: "activity-subagent-armed",
         label: "Research subagent armed",
@@ -216,7 +216,7 @@ export function DemoShell() {
       }
     }
     chat.sendMessage(undefined, {
-      research: AGENT_MODE_ENABLED && sourceAgent.subagentEnabled,
+      research: AGENT_MODE_ENABLED && chat.mode !== "TR-MoE-v2" && sourceAgent.subagentEnabled,
     });
   }, [convos, chat, sourceAgent.subagentEnabled]);
 
@@ -272,12 +272,12 @@ export function DemoShell() {
   const unavailableReason = MAINTENANCE[activeMode]
     ?? (activeHealth === "offline" ? `${modelLabels[activeMode]} is temporarily unavailable.` : undefined);
   const leftRail = useMemo(
-    () => LEFT_RAIL.map((item) => (
+    () => LEFT_RAIL.filter((item) => item.id !== "agent" || activeMode !== "TR-MoE-v2").map((item) => (
       item.id === "agent"
         ? { ...item, badge: sourceAgent.status === "online" ? "ON" : "—" }
         : item
     )),
-    [sourceAgent.status],
+    [sourceAgent.status, activeMode],
   );
 
   return (
@@ -340,7 +340,7 @@ export function DemoShell() {
           </AILabPanel>
         )}
 
-        {AGENT_MODE_ENABLED && leftPanel === "agent" && (
+        {AGENT_MODE_ENABLED && chat.mode !== "TR-MoE-v2" && leftPanel === "agent" && (
           <AILabPanel eyebrow="AI LAB" title="Research agent" onClose={() => setLeftPanel(null)}>
             <AgentPanel
               status={sourceAgent.status}

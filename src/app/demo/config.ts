@@ -42,72 +42,13 @@ export const MODEL_NAMES: Record<Mode, string> = {
   "TR-MoE-v1": "TR-HASH MoE 200M · Full SFT v1",
 };
 
-export const CALCULATOR_TOOL = {
-  type: "function",
-  function: {
-    name: "calculator",
-    description: "Evaluate arithmetic.",
-    parameters: {
-      type: "object",
-      properties: {
-        expression: {
-          type: "string",
-        },
-      },
-      required: ["expression"],
-      additionalProperties: false,
-    },
-  },
-} as const;
-
-export const KNOWLEDGE_SEARCH_TOOL = {
-  type: "function",
-  function: {
-    name: "search_knowledge_base",
-    description: "Search the available knowledge base.",
-    parameters: {
-      type: "object",
-      properties: {
-        query: {
-          type: "string",
-        },
-      },
-      required: ["query"],
-      additionalProperties: false,
-    },
-  },
-} as const;
-
-export const DATE_TIME_TOOL = {
-  type: "function",
-  function: {
-    name: "date_time",
-    description: "Get the current date and time.",
-    parameters: {
-      type: "object",
-      properties: {
-        timezone: {
-          type: "string",
-        },
-      },
-      additionalProperties: false,
-    },
-  },
-} as const;
-
-export type AgentToolName = "calculator" | "search_knowledge_base" | "date_time";
-
-// The 500K checkpoint was trained with one active tool schema at a time.
-// TR-Hash-i64 serializes the selected row as `Available tools:\n[...]`.
-export const TOOL_DEFINITION_MATRIX = {
-  calculator: [CALCULATOR_TOOL],
-  search_knowledge_base: [KNOWLEDGE_SEARCH_TOOL],
-  date_time: [DATE_TIME_TOOL],
-} as const;
+export const SYSTEM_PROMPTS: Partial<Record<Mode, string>> = {
+  "TR-MoE-v2": "Think briefly when needed. Answer concisely.",
+};
 
 export const DESCRIPTIONS: Record<Mode, string> = {
   "TR-MoE-v2":
-    "The released 100.4M-parameter Agentic SFT checkpoint, trained for three epochs on 500,000 examples with its native 32K-vocabulary tokenizer.",
+    "The released 100.4M-parameter Agentic SFT checkpoint, trained for three epochs on 500,000 examples selected from the 2M corpus, with its native 32K-vocabulary tokenizer.",
   "TR-MoE-v1":
     "The released 32,000-token full-SFT checkpoint cited by the public preprint.",
 };
@@ -117,8 +58,7 @@ export const FOOTERS: Record<Mode, string> = {
   "TR-MoE-v1": "TR-HASH MoE 200M · Full SFT v1 · 32,000 tokens · TR-Hash-i64",
 };
 
-// Keep the public picker intentionally small. These prompts produce concise,
-// factual answers on both public checkpoints.
+// Historical suggestions for the 200M checkpoint.
 const COMMON_SUGGESTIONS: SuggestionGroup[] = [
   {
     label: "AI basics",
@@ -146,27 +86,26 @@ const COMMON_SUGGESTIONS: SuggestionGroup[] = [
 export const SUGGESTIONS: Record<Mode, SuggestionGroup[]> = {
   "TR-MoE-v2": [
     {
-      label: "calculator",
+      label: "quick facts",
       prompts: [
-        "What is 927 × 43? Give only the result.",
-        "A workshop packs 17 boxes of 24 parts, then removes 85 parts. How many parts remain?",
+        "What is the capital of France? Answer in one sentence.",
+        "What is the chemical formula for water?",
       ],
     },
     {
-      label: "date & time",
+      label: "explain & summarize",
       prompts: [
-        "What time is it in Paris right now? Include UTC.",
-        "Quelle date et quelle heure est-il actuellement à Paris et en UTC ?",
+        "What is the internet?",
+        "Summarize this in one sentence: Bees carry pollen between flowers, helping plants produce seeds and fruit.",
       ],
     },
     {
-      label: "knowledge",
+      label: "words",
       prompts: [
-        "How many trainable parameters does the TR-HASH 100M Agentic model have?",
-        "How much memory do the TR-HASH 100M Agentic model's trainable parameters require in FP16, in MiB?",
+        "What is the plural of cat?",
+        "What is the opposite of hot?",
       ],
     },
-    ...COMMON_SUGGESTIONS,
   ],
   "TR-MoE-v1": COMMON_SUGGESTIONS,
 };

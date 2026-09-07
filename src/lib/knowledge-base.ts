@@ -38,9 +38,9 @@ export const KNOWLEDGE_DOCUMENTS: KnowledgeDocument[] = [
     id: "agentic-100m-sft",
     title: "Agentic 100M SFT stage",
     content: [
-      "The released 100M Agentic checkpoint was instruction-tuned for three epochs on 500,000 examples, with 25,000 held-out examples.",
+      "The released 100M Agentic checkpoint was instruction-tuned for three epochs on 500,000 examples selected from the 2M SFT corpus, with 25,000 held-out examples.",
       "The SFT mixture contains general instruction examples, verified reasoning and arithmetic, execution-checked code, constraint following, tool calls, no-call decisions, and final answers after tool results.",
-      "The selected epoch-3 checkpoint at step 7,743 reached a matched validation loss of 1.150476 and perplexity of 3.16.",
+      "The final epoch-3 checkpoint at step 9,093 reached a matched validation loss of 1.317482 and perplexity of 3.73.",
     ].join(" "),
     keywords: ["SFT", "training", "epochs", "500000", "instruction", "tool use", "refinement"],
   },
@@ -70,21 +70,11 @@ export const KNOWLEDGE_DOCUMENTS: KnowledgeDocument[] = [
     id: "public-agentic-demo",
     title: "Public 100M Agentic demo deployment",
     content: [
-      "The public demo serves AETHORIA-AI/TR-HASH-MoE-100M-Agentic-SFT-500K through TR-Hash-i64.",
+      "The public demo serves AETHORIA-AI/TR-HASH-MoE-100M-70B-Agentic-SFT-500K through TR-Hash-i64.",
       "The model is loaded in full precision on the public Space with quantization set to none.",
       "The demo exposes expert activation telemetry for four experts with top-2 routing.",
     ].join(" "),
     keywords: ["demo", "Space", "F32", "full precision", "quantization", "TR-Hash-i64", "Hugging Face"],
-  },
-  {
-    id: "agentic-tools",
-    title: "Tools available in the Agentic demo",
-    content: [
-      "The Agentic demo can call a safe calculator for arithmetic and a small knowledge-base search tool for TR-HASH questions.",
-      "The calculator accepts numbers, parentheses, addition, subtraction, multiplication, division, modulo, and powers without evaluating code.",
-      "Tool activity and retrieved passage titles are reported in the demo activity log.",
-    ].join(" "),
-    keywords: ["tools", "calculator", "RAG", "retrieval", "knowledge base", "activity log"],
   },
 ];
 

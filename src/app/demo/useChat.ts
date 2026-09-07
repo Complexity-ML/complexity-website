@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import type { AgentToolName, Mode, Message } from "./config";
+import type { Mode, Message } from "./config";
 import {
   DEFAULT_MODE,
   ENDPOINTS,
   MAINTENANCE,
   MODEL_NAMES,
-  TOOL_DEFINITION_MATRIX,
+  SYSTEM_PROMPTS,
   modeQueryValue,
 } from "./config";
 import {
@@ -17,7 +17,6 @@ import {
 } from "./sampling";
 import { useEndpointHealth } from "./useEndpointHealth";
 import { useExpertActivity } from "./useExpertActivity";
-import { routeDemoAgentTools } from "@/lib/demo-tool-router";
 
 export interface TokenStats {
   tokens: number;
@@ -45,7 +44,6 @@ export interface ContextMetrics {
 interface SSEChunk {
   content: string;
   contextMetrics: ContextMetrics | null;
-  toolCalls: ToolCallResponse[];
 }
 
 export interface MonitorData {
@@ -77,177 +75,12 @@ interface ResearchResponse {
 }
 
 interface ApiMessage {
-  role: "system" | "user" | "assistant" | "tool";
+  role: "system" | "user" | "assistant";
   content: string;
-}
-
-interface ToolCallResponse {
-  index?: number;
-  id?: string;
-  type?: string;
-  function?: {
-    name?: string;
-    arguments?: string;
-  };
-}
-
-interface CalculatorResponse {
-  expression?: string;
-  result?: string;
-  error?: string;
-}
-
-interface KnowledgeSearchResponse {
-  status?: "ready" | "empty";
-  matches?: Array<{
-    id: string;
-    title: string;
-    score: number;
-  }>;
-  context?: string;
-  passage?: string;
-  error?: string;
-}
-
-interface DateTimeResponse {
-  instant_utc?: string;
-  utc?: DateTimeValue;
-  paris?: DateTimeValue;
-  requested?: DateTimeValue;
-  error?: string;
-}
-
-interface DateTimeValue {
-  timezone: string;
-  date: string;
-  time: string;
-  weekday: string;
-  utc_offset: string;
-}
-
-function normalizeCalculatorExpression(proposed: string): string {
-  return proposed
-    .replace(/\\(?:times|cdot)/g, "*")
-    .replace(/\\div/g, "/")
-    .replace(/[×·]/g, "*")
-    .replace(/÷/g, "/")
-    .replace(/[−–—]/g, "-")
-    .replace(/\*\*/g, "^");
-}
-
-function requestedTimezone(text: string): string {
-  const explicitIana = text.match(/\b[A-Za-z]+\/[A-Za-z_+-]+\b/)?.[0];
-  if (explicitIana) return explicitIana;
-  if (/\bparis\b/i.test(text)) return "Europe/Paris";
-  if (/\b(?:utc|gmt)\b/i.test(text)) return "UTC";
-  return "Europe/Paris";
-}
-
-function extractPlanningReasoning(content: string | null | undefined): string {
-  if (!content) return "";
-  const startTag = "<|think_start|>";
-  const endTag = "<|think_end|>";
-  const start = content.indexOf(startTag);
-  const end = content.indexOf(endTag, start + startTag.length);
-  if (start < 0 || end < 0) return "";
-  return content.slice(start, end + endTag.length);
-}
-
-function visiblePlanningReasoning(content: string): string {
-  const startTag = "<|think_start|>";
-  const endTag = "<|think_end|>";
-  const start = content.indexOf(startTag);
-  if (start < 0) return "";
-  const end = content.indexOf(endTag, start + startTag.length);
-  return end < 0
-    ? content.slice(start)
-    : content.slice(start, end + endTag.length);
-}
-
-function firstJsonObject(content: string): string | null {
-  const start = content.indexOf("{");
-  if (start < 0) return null;
-  let depth = 0;
-  let inString = false;
-  let escaped = false;
-  for (let index = start; index < content.length; index++) {
-    const char = content[index];
-    if (inString) {
-      if (escaped) escaped = false;
-      else if (char === "\\") escaped = true;
-      else if (char === '"') inString = false;
-      continue;
-    }
-    if (char === '"') inString = true;
-    else if (char === "{") depth++;
-    else if (char === "}") {
-      depth--;
-      if (depth === 0) return content.slice(start, index + 1);
-    }
-  }
-  return null;
-}
-
-function parseStreamedToolCall(
-  content: string,
-  expectedName: string,
-): ToolCallResponse | null {
-  const thinkEnd = content.lastIndexOf("<|think_end|>");
-  const toolStart = content.lastIndexOf("<|tool_call_start|>");
-  const payload = toolStart >= 0
-    ? content.slice(toolStart + "<|tool_call_start|>".length)
-    : thinkEnd >= 0
-      ? content.slice(thinkEnd + "<|think_end|>".length)
-      : content;
-  const json = firstJsonObject(payload);
-  if (json) {
-    try {
-      const parsed = JSON.parse(json) as { name?: unknown; arguments?: unknown };
-      if (parsed.name === expectedName && parsed.arguments && typeof parsed.arguments === "object") {
-        return {
-          function: {
-            name: expectedName,
-            arguments: JSON.stringify(parsed.arguments),
-          },
-        };
-      }
-    } catch {
-      // Fall through to the fragment parser below.
-    }
-  }
-
-  // Small models sometimes close the outer object before emitting `name`, for
-  // example: {"arguments":{"expression":"2+2"}},"name":"calculator"}.
-  // Recover the model-generated fields without deriving or replacing values.
-  const name = payload.match(/"name"\s*:\s*"([^"]+)"/)?.[1];
-  const argumentsMarker = /"arguments"\s*:/.exec(payload);
-  if (name !== expectedName || !argumentsMarker) return null;
-  const argumentsJson = firstJsonObject(
-    payload.slice(argumentsMarker.index + argumentsMarker[0].length),
-  );
-  if (!argumentsJson) return null;
-  try {
-    const parsedArguments = JSON.parse(argumentsJson) as unknown;
-    if (!parsedArguments || typeof parsedArguments !== "object" || Array.isArray(parsedArguments)) {
-      return null;
-    }
-    return {
-      function: {
-        name: expectedName,
-        arguments: JSON.stringify(parsedArguments),
-      },
-    };
-  } catch {
-    return null;
-  }
 }
 
 function newConversationCacheId(): string {
   return `conversation-${crypto.randomUUID()}`;
-}
-
-function planningTokenBudget(): number {
-  return 512;
 }
 
 function getBaseUrl(mode: Mode): string {
@@ -276,9 +109,8 @@ async function* readSSE(response: Response): AsyncGenerator<SSEChunk> {
           const data = JSON.parse(payload);
           const content = data.choices?.[0]?.delta?.content ?? data.choices?.[0]?.text ?? "";
           const contextMetrics = data.context_metrics ?? null;
-          const toolCalls = data.choices?.[0]?.delta?.tool_calls ?? [];
-          if (content || contextMetrics || toolCalls.length > 0) {
-            yield { content, contextMetrics, toolCalls };
+          if (content || contextMetrics) {
+            yield { content, contextMetrics };
           }
         } catch { /* skip malformed */ }
       }
@@ -401,7 +233,7 @@ export function useChat(initialMode: Mode = DEFAULT_MODE) {
 
     try {
       let modelPrompt = text;
-      if (options.research) {
+      if (options.research && mode !== "TR-MoE-v2") {
         const searchEvent: ResearchActivityEvent = {
           id: `research-search-${Date.now()}`,
           label: "Searching the fantasy catalog…",
@@ -500,10 +332,10 @@ export function useChat(initialMode: Mode = DEFAULT_MODE) {
 
       const conversationMessages: ApiMessage[] = newMessages.map(({ role, content }) => ({ role, content }));
       conversationMessages[conversationMessages.length - 1] = { role: "user", content: modelPrompt };
-      const routedTools = mode === "TR-MoE-v2" && !options.research
-        ? routeDemoAgentTools(text)
-        : [];
-      let chatMessages: ApiMessage[] = conversationMessages;
+      const systemPrompt = SYSTEM_PROMPTS[mode];
+      const chatMessages: ApiMessage[] = systemPrompt
+        ? [{ role: "system", content: systemPrompt }, ...conversationMessages]
+        : conversationMessages;
 
       const completionBody = (requestMessages: ApiMessage[], stream: boolean) => ({
         messages: requestMessages,
@@ -516,250 +348,6 @@ export function useChat(initialMode: Mode = DEFAULT_MODE) {
         user: conversationCacheIdRef.current,
         stream,
       });
-
-      // Execute a bounded plan one tool at a time. Each request carries the
-      // single active schema learned by the 500K checkpoint. TR-Hash-i64 turns
-      // it into the short native `Available tools` system message.
-      const seenToolCalls = new Set<string>();
-      let completedToolTokens = 0;
-      let toolReasoning = "";
-      for (let toolIndex = 0; toolIndex < routedTools.length; toolIndex++) {
-        const activeTool: { name: AgentToolName } = { name: routedTools[toolIndex] };
-        const planningMessages: ApiMessage[] = chatMessages;
-        const planningResponse = await fetch(`${base}/v1/chat/completions`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...completionBody(planningMessages, true),
-            max_tokens: Math.min(params.maxTokens, planningTokenBudget()),
-            temperature: 0,
-            top_k: 0,
-            top_p: 1,
-            repetition_penalty: 1,
-            frequency_penalty: 0,
-            tools: TOOL_DEFINITION_MATRIX[activeTool.name],
-            // The deterministic router already selected this tool from strong
-            // intent evidence. Requiring a call prevents the 500K checkpoint
-            // from ending after its planning envelope without emitting JSON.
-            tool_choice: "required",
-          }),
-          signal: controller.signal,
-        });
-
-        if (!planningResponse.ok) {
-          const detail = (await planningResponse.text()).slice(0, 300).trim();
-          throw new Error(
-            `${MODEL_NAMES[mode]} unavailable (HTTP ${planningResponse.status})${detail ? `: ${detail}` : ""}`,
-          );
-        }
-
-        let planningContent = "";
-        let planningTokens = 0;
-        const streamedToolCalls = new Map<number, ToolCallResponse>();
-        for await (const chunk of readSSE(planningResponse)) {
-          if (controller.signal.aborted) break;
-          if (chunk.contextMetrics) setContextMetrics(chunk.contextMetrics);
-          if (chunk.content) {
-            planningContent += chunk.content;
-            planningTokens++;
-            const visiblePlanning = visiblePlanningReasoning(planningContent);
-            if (visiblePlanning) {
-              assistantContent = `${toolReasoning}${visiblePlanning}`;
-              tokenCountRef.current = completedToolTokens + planningTokens;
-              const elapsed = (performance.now() - streamStartRef.current) / 1000;
-              setTokenStats({ tokens: tokenCountRef.current, elapsed, streaming: true });
-              publishAssistantContent(assistantContent);
-            }
-          }
-          for (const fragment of chunk.toolCalls) {
-            const index = fragment.index ?? 0;
-            const current = streamedToolCalls.get(index) ?? { function: {} };
-            streamedToolCalls.set(index, {
-              index,
-              id: fragment.id ?? current.id,
-              type: fragment.type ?? current.type,
-              function: {
-                name: `${current.function?.name ?? ""}${fragment.function?.name ?? ""}`,
-                arguments: `${current.function?.arguments ?? ""}${fragment.function?.arguments ?? ""}`,
-              },
-            });
-          }
-        }
-        const parsedToolCall = [...streamedToolCalls.values()]
-          .find((call) => call.function?.name === activeTool.name)
-          ?? parseStreamedToolCall(planningContent, activeTool.name);
-
-        if (!parsedToolCall) {
-          assistantContent = extractPlanningReasoning(planningContent)
-            || planningContent
-            || "";
-          tokenCountRef.current = completedToolTokens + planningTokens;
-          publishAssistantContent(assistantContent);
-          const finalElapsed = (performance.now() - streamStartRef.current) / 1000;
-          setTokenStats({ tokens: tokenCountRef.current, elapsed: finalElapsed, streaming: false });
-          setStreaming(false);
-          setResearchEvents((events) => events.map((event) => ({ ...event, active: false })));
-          abortControllerRef.current = null;
-          return;
-        }
-
-        const toolCall = parsedToolCall;
-
-        const planningReasoning = visiblePlanningReasoning(planningContent);
-        if (planningReasoning) {
-          toolReasoning += planningReasoning;
-          assistantContent = toolReasoning;
-          publishAssistantContent(assistantContent);
-        }
-        completedToolTokens += planningTokens;
-        tokenCountRef.current = completedToolTokens;
-
-        let toolArguments: Record<string, unknown>;
-        try {
-          const parsed = JSON.parse(toolCall.function?.arguments ?? "{}");
-          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
-          toolArguments = parsed as Record<string, unknown>;
-        } catch {
-          throw new Error(`The model returned invalid ${activeTool.name} arguments.`);
-        }
-
-        let toolResult: string;
-        if (activeTool.name === "calculator") {
-          const proposedExpression = toolArguments.expression;
-          if (typeof proposedExpression !== "string") {
-            throw new Error("The model did not provide a calculator expression.");
-          }
-          const expression = normalizeCalculatorExpression(proposedExpression);
-          toolArguments = { expression };
-          const callSignature = `${activeTool.name}:${JSON.stringify(toolArguments)}`;
-          if (seenToolCalls.has(callSignature)) throw new Error("A repeated tool call was blocked.");
-          seenToolCalls.add(callSignature);
-
-          const calculatorEvent: ResearchActivityEvent = {
-            id: `calculator-${Date.now()}`,
-            label: `Calculator · ${expression}`,
-            detail: "Evaluating the arithmetic expression…",
-            active: true,
-          };
-          setResearchEvents((events) => [calculatorEvent, ...events]);
-          const calculatorResponse = await fetch("/api/tools/calculator", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ expression }),
-            cache: "no-store",
-            signal: controller.signal,
-          });
-          const calculation = await calculatorResponse.json() as CalculatorResponse;
-          if (!calculatorResponse.ok || typeof calculation.result !== "string") {
-            throw new Error(calculation.error || "The calculator could not evaluate the expression.");
-          }
-          toolResult = calculation.result;
-
-          setResearchEvents((events) => events.map((event) => (
-            event.id === calculatorEvent.id
-              ? { ...event, detail: `Result · ${calculation.result}`, active: false }
-              : event
-          )));
-
-        } else if (activeTool.name === "search_knowledge_base") {
-          const query = toolArguments.query;
-          if (typeof query !== "string") {
-            throw new Error("The model did not provide a knowledge-base query.");
-          }
-          const callSignature = `${activeTool.name}:${JSON.stringify({ query })}`;
-          if (seenToolCalls.has(callSignature)) throw new Error("A repeated tool call was blocked.");
-          seenToolCalls.add(callSignature);
-
-          const searchEvent: ResearchActivityEvent = {
-            id: `knowledge-search-${Date.now()}`,
-            label: `Knowledge search · ${query}`,
-            detail: "Retrieving relevant TR-HASH passages…",
-            active: true,
-          };
-          setResearchEvents((events) => [searchEvent, ...events]);
-          const searchResponse = await fetch("/api/tools/knowledge-search", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ query: `${text}\n${query}` }),
-            cache: "no-store",
-            signal: controller.signal,
-          });
-          const search = await searchResponse.json() as KnowledgeSearchResponse;
-          if (!searchResponse.ok) {
-            throw new Error(search.error || "The knowledge search is unavailable.");
-          }
-          if (search.status !== "ready" || !search.context || !search.matches?.length) {
-            throw new Error("The TR-HASH knowledge base contains no relevant passage.");
-          }
-
-          toolResult = search.context;
-          setResearchEvents((events) => events.map((event) => (
-            event.id === searchEvent.id
-              ? {
-                ...event,
-                detail: `${search.matches!.length} passage${search.matches!.length === 1 ? "" : "s"} · ${search.matches!.map((match) => match.title).join(" · ")}`,
-                active: false,
-              }
-              : event
-          )));
-
-        } else {
-          // The model chooses whether to call the tool; the runtime resolves
-          // the requested zone from the user's words so a tiny model cannot
-          // silently substitute an unrelated zone in otherwise valid JSON.
-          const timezone = requestedTimezone(text);
-          toolArguments = { timezone };
-          const callSignature = `${activeTool.name}:${JSON.stringify(toolArguments)}`;
-          if (seenToolCalls.has(callSignature)) throw new Error("A repeated tool call was blocked.");
-          seenToolCalls.add(callSignature);
-          const dateTimeEvent: ResearchActivityEvent = {
-            id: `date-time-${Date.now()}`,
-            label: `Date & time · ${timezone}`,
-            detail: "Reading the current instant…",
-            active: true,
-          };
-          setResearchEvents((events) => [dateTimeEvent, ...events]);
-          const dateTimeResponse = await fetch("/api/tools/date-time", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ timezone }),
-            cache: "no-store",
-            signal: controller.signal,
-          });
-          const dateTime = await dateTimeResponse.json() as DateTimeResponse;
-          if (
-            !dateTimeResponse.ok
-            || !dateTime.instant_utc
-            || !dateTime.utc
-            || !dateTime.paris
-            || !dateTime.requested
-          ) {
-            throw new Error(dateTime.error || "The date and time tool is unavailable.");
-          }
-
-          toolResult = JSON.stringify(dateTime);
-          setResearchEvents((events) => events.map((event) => (
-            event.id === dateTimeEvent.id
-              ? {
-                ...event,
-                detail: `${dateTime.requested!.date} · ${dateTime.requested!.time} · ${dateTime.requested!.utc_offset}`,
-                active: false,
-              }
-              : event
-          )));
-
-        }
-
-        const canonicalToolCall = `<|tool_call_start|>${JSON.stringify({ name: activeTool.name, arguments: toolArguments })}<|tool_call_end|>`;
-        const rawToolCall = parsedToolCall
-          ? planningContent || canonicalToolCall
-          : canonicalToolCall;
-        chatMessages = [
-          ...chatMessages,
-          { role: "assistant", content: rawToolCall },
-          { role: "tool", content: toolResult },
-        ];
-      }
 
       // The deployed model is instruction/chat tuned. Send the full
       // conversation through the server-side chat template instead of

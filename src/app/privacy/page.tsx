@@ -85,11 +85,11 @@ export default function PrivacyPage() {
             </section>
             <section>
               <h2 className="text-base font-medium text-white">Recipients and processors</h2>
-              <p className="mt-2">Data is handled by the service maintainer and by infrastructure providers needed to operate the service: Vercel for web hosting, the configured PostgreSQL/Neon infrastructure for account records, GitHub or Google for OAuth, Hugging Face for the TR-Hash model inference endpoints and the research agent's MCP server we operate, and OpenAI, Anthropic, Google or Mistral only when you invoke Ask LABO or the i64 gateway with a key for that provider. Those providers process data under their own terms and applicable transfer safeguards.</p>
+              <p className="mt-2">Data is handled by the service maintainer and by infrastructure providers needed to operate the service: Vercel for web hosting, the configured PostgreSQL/Neon infrastructure for account records, GitHub or Google for OAuth, Hugging Face for the TR-Hash model inference endpoints and the research agent&apos;s MCP server we operate, and OpenAI, Anthropic, Google or Mistral only when you invoke Ask LABO or the i64 gateway with a key for that provider. Those providers process data under their own terms and applicable transfer safeguards.</p>
             </section>
             <section>
               <h2 className="text-base font-medium text-white">Retention</h2>
-              <p className="mt-2">Account records, encrypted provider keys and saved model-lab conversations (up to 10 per account) are retained while your account exists, then removed when you use Delete account, subject to short-lived infrastructure backups and security logs controlled by hosting providers. Browser-local LABO data remains on that device until you clear it. Provider keys and i64 keys can be removed independently at any time. Prompts sent directly to a Hugging Face inference endpoint are handled under Hugging Face's own retention practices, not ours.</p>
+              <p className="mt-2">Account records, encrypted provider keys and saved model-lab conversations (up to 10 per account) are retained while your account exists, then removed when you use Delete account, subject to short-lived infrastructure backups and security logs controlled by hosting providers. Browser-local LABO data remains on that device until you clear it. Provider keys and i64 keys can be removed independently at any time. Prompts sent directly to a Hugging Face inference endpoint are handled under Hugging Face&apos;s own retention practices, not ours.</p>
             </section>
             <section>
               <h2 className="text-base font-medium text-white">Your rights and controls</h2>
