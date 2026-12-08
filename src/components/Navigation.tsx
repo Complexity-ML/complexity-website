@@ -52,16 +52,12 @@ export default function Navigation() {
       initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45 }}
-      className="fixed inset-x-0 top-0 z-50"
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b border-border backdrop-blur-xl transition-colors duration-300",
+        scrolled ? "bg-background/95" : "bg-background/90",
+      )}
     >
-      <div
-        className={cn(
-          "site-shell flex h-[4.5rem] items-center border-b border-border transition-colors duration-300 sm:h-[5.25rem]",
-          scrolled
-            ? "bg-background/95 backdrop-blur-xl"
-            : "bg-background/90 backdrop-blur-xl",
-        )}
-      >
+      <div className="site-shell flex h-[4.5rem] items-center sm:h-[5.25rem]">
         <Link href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
           <LogoMark className="size-8 rounded-lg transition-colors group-hover:bg-emerald-300/[0.12] sm:size-9" />
           <span className="truncate text-sm font-semibold tracking-tight text-foreground sm:text-base">

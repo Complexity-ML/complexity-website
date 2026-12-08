@@ -42,7 +42,7 @@ export default function Hero() {
               fill
               preload
               unoptimized
-              sizes="(max-width: 767px) 100vw, (max-width: 1200px) 77vw, 1050px"
+              sizes="(max-width: 767px) 100vw, 70vw"
             />
             <span className="network-hero-caption">TR-HASH / Routing network</span>
           </div>

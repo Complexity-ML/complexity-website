@@ -60,6 +60,7 @@
 
 :root {
   --radius: 0.75rem;
+  --page-gutter: clamp(1rem, 2.2vw, 2.75rem);
   --background: #071719;
   --foreground: #e8f7f5;
   --card: #102629;
@@ -138,12 +139,12 @@
 
 @layer components {
   .site-shell {
-    width: min(100% - clamp(2.75rem, 10.55vw, 9.5rem), 80.5rem);
+    width: calc(100% - 2 * var(--page-gutter));
     margin-inline: auto;
   }
 
   .site-section {
-    padding-block: clamp(3rem, 6vw, 5.5rem);
+    padding-block: clamp(2.5rem, 4vw, 4.5rem);
   }
 
   .code-label {
@@ -265,7 +266,7 @@
     isolation: isolate;
     display: grid;
     align-items: center;
-    min-height: 34rem;
+    min-height: clamp(27rem, 29vw, 34rem);
   }
 
   .network-hero-copy {
@@ -284,9 +285,9 @@
   .network-hero-art {
     position: absolute;
     inset-block: 0;
-    right: min(-1.375rem, -2vw);
-    width: min(77vw, 65.625rem);
-    mask-image: linear-gradient(90deg, transparent, black 27%),
+    right: calc(-1 * var(--page-gutter));
+    width: 70vw;
+    mask-image: linear-gradient(90deg, transparent, black 31%),
       linear-gradient(180deg, transparent, black 10%, black 84%, transparent);
     mask-composite: intersect;
   }
@@ -339,8 +340,8 @@
       position: relative;
       inset: auto;
       height: clamp(12rem, 59vw, 22rem);
-      width: calc(100% + 2.75rem);
-      margin-inline: -1.375rem;
+      width: calc(100% + 2 * var(--page-gutter));
+      margin-inline: calc(-1 * var(--page-gutter));
       mask-image: linear-gradient(180deg, transparent, black 13%, black 84%, transparent);
     }
     .network-hero-caption { display: none; }
