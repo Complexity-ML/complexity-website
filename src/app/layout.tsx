@@ -22,24 +22,23 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
       { url: "/icon.svg", sizes: "any", type: "image/svg+xml" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  title: "Complexity-ML | Open-Source AI Lab",
+  title: "Complexity AI | Open Research and Models",
   description: "Building inspectable transformer architectures with deterministic TR-Hash routing, shared experts and open-source model tooling. Independent AI research from Paris.",
   keywords: ["AI", "Machine Learning", "Transformers", "LLM", "MoE", "PyTorch", "Open Source"],
   authors: [{ name: "Boris Peyriguere" }],
   openGraph: {
-    title: "Complexity-ML | Open-Source AI Lab",
+    title: "Complexity AI | Open Research and Models",
     description: "Deterministic TR-Hash routing, shared residual experts and open-source transformer tooling.",
     url: "https://www.complexity-ai.fr",
-    siteName: "Complexity-ML",
+    siteName: "Complexity AI",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Complexity-ML | Open-Source AI Lab",
+    title: "Complexity AI | Open Research and Models",
     description: "Deterministic TR-Hash routing, shared residual experts and open-source transformer tooling.",
   },
   verification: {

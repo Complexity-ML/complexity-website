@@ -281,12 +281,12 @@ export function DemoShell() {
   );
 
   return (
-    <div className="flex h-[100dvh] overflow-hidden bg-[#111722] text-[#e8eef7]">
+    <div className="flex h-[100dvh] overflow-hidden bg-[#071719] text-[#e8f7f5]">
       {saveNoticeVisible && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed left-1/2 top-4 z-[100] flex w-[min(92vw,440px)] -translate-x-1/2 items-start gap-3 rounded-xl border border-amber-300/25 bg-[#202839]/98 px-4 py-3 shadow-[0_16px_48px_rgba(0,0,0,.45)] backdrop-blur-xl"
+          className="fixed left-1/2 top-4 z-[100] flex w-[min(92vw,440px)] -translate-x-1/2 items-start gap-3 rounded-xl border border-amber-300/25 bg-[#102629]/98 px-4 py-3 shadow-[0_16px_48px_rgba(0,0,0,.45)] backdrop-blur-xl"
         >
           <Info className="mt-0.5 size-4 shrink-0 text-amber-300" />
           <div>
@@ -324,10 +324,10 @@ export function DemoShell() {
                   key={`${suggestion.label}-${suggestion.prompt}`}
                   type="button"
                   onClick={() => handlePromptSelection(suggestion.prompt)}
-                  className="w-full rounded-lg border border-[#2c3a50] bg-[#222d3f] p-3 text-left transition-colors hover:border-[#40516d] hover:bg-[#29364a]"
+                  className="w-full rounded-lg border border-[#29464a] bg-[#102629] p-3 text-left transition-colors hover:border-[#325558] hover:bg-[#174142]"
                 >
-                  <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-violet-300/65">{suggestion.label}</span>
-                  <span className="mt-1.5 line-clamp-3 block text-[10px] leading-4 text-[#cbd6e5]">{suggestion.prompt}</span>
+                  <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-primary/65">{suggestion.label}</span>
+                  <span className="mt-1.5 line-clamp-3 block text-xs leading-relaxed text-foreground">{suggestion.prompt}</span>
                 </button>
               ))}
             </div>
@@ -351,12 +351,12 @@ export function DemoShell() {
           </AILabPanel>
         )}
 
-        <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-[#111722]">
+        <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-[#071719]">
           <div className="ai-lab-grid pointer-events-none absolute inset-0 opacity-80" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(19,29,44,.08),rgba(10,15,24,.44)_72%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(17,48,50,.08),rgba(7,23,25,.44)_72%)]" />
 
           <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex items-center justify-between px-3.5">
-            <span className="inline-flex h-7 items-center gap-2 rounded-lg border border-[#40516d] bg-[#1b2433]/95 px-2.5 text-[9px] font-semibold text-[#c5d0df] shadow-[0_5px_18px_rgba(0,0,0,.12)] backdrop-blur-xl">
+            <span className="inline-flex h-7 items-center gap-2 rounded-lg border border-[#325558] bg-[#091f23]/95 px-2.5 text-[9px] font-semibold text-[#accbc8] shadow-[0_5px_18px_rgba(0,0,0,.12)] backdrop-blur-xl">
               <span className={`size-1.5 rounded-full ${
                 activeHealth === "ok"
                   ? "bg-emerald-400 shadow-[0_0_0_3px_rgba(74,222,128,.08)]"
@@ -372,7 +372,7 @@ export function DemoShell() {
                     ? "Starting inference"
                     : "Inference unavailable"}
             </span>
-            <span className="h-7 rounded-lg border border-[#40516d] bg-[#1b2433]/95 px-2.5 font-mono text-[9px] leading-[26px] text-[#9aa8bc] shadow-[0_5px_18px_rgba(0,0,0,.12)] backdrop-blur-xl">
+            <span className="h-7 rounded-lg border border-[#325558] bg-[#091f23]/95 px-2.5 font-mono text-[9px] leading-[26px] text-[#a4bebd] shadow-[0_5px_18px_rgba(0,0,0,.12)] backdrop-blur-xl">
               {messageCount} messages <span className="text-[#53647c]">·</span> {runCount} runs
             </span>
           </div>
@@ -392,22 +392,22 @@ export function DemoShell() {
           <AILabExitButton />
 
           <main ref={mainRef} className="relative z-[2] min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-            <div className="mx-auto min-h-full w-full max-w-[820px] min-w-0 px-5 pb-36 pt-20 max-md:px-[108px]">
+            <div className="mx-auto min-h-full w-full max-w-[820px] min-w-0 px-5 pb-36 pt-20 max-md:px-14">
               <div className="mb-10 flex min-w-0 flex-nowrap items-center gap-2.5">
-                <h1 className="min-w-0 flex-1 truncate text-base font-semibold tracking-[-0.025em] text-[#e8eef7]">{conversationTitle}</h1>
-                <span className="shrink-0 rounded-full border border-[#494066] bg-[#27233d] px-2 py-1 font-mono text-[8px] font-bold tracking-[0.1em] text-[#b8a9ff]">
+                <h1 className="min-w-0 flex-1 truncate text-base font-semibold tracking-[-0.025em] text-[#e8f7f5]">{conversationTitle}</h1>
+                <span className="shrink-0 rounded-full border border-[#325558] bg-[#113032] px-2 py-1 font-mono text-[8px] font-bold tracking-[0.1em] text-[#83f0cf]">
                   {publicLabel}
                 </span>
               </div>
 
               {messageCount === 0 && (
-                <section className="mb-8 rounded-2xl border border-[#40516d] bg-[#1b2433]/88 p-4 shadow-[0_18px_44px_rgba(0,0,0,.18)] backdrop-blur-xl">
+                <section className="mb-8 rounded-2xl border border-[#325558] bg-[#091f23]/88 p-4 shadow-[0_18px_44px_rgba(0,0,0,.18)] backdrop-blur-xl">
                   <div className="mb-3 flex items-end justify-between gap-4">
                     <div>
-                      <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-violet-300/70">Demo prompts</p>
-                      <p className="mt-1.5 text-[10px] text-[#9aa8bc]">Choose an example to copy it into the prompt box.</p>
+                      <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-primary/70">Demo prompts</p>
+                      <p className="mt-1.5 text-[10px] text-[#a4bebd]">Choose an example to copy it into the prompt box.</p>
                     </div>
-                    <WandSparkles className="size-4 shrink-0 text-violet-300/55" />
+                    <WandSparkles className="size-4 shrink-0 text-primary/55" />
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {suggestions.map((suggestion) => (
@@ -415,10 +415,10 @@ export function DemoShell() {
                         key={`${suggestion.label}-${suggestion.prompt}`}
                         type="button"
                         onClick={() => handlePromptSelection(suggestion.prompt)}
-                        className="rounded-xl border border-[#2c3a50] bg-[#222d3f] p-3 text-left transition-all hover:-translate-y-0.5 hover:border-violet-400/45 hover:bg-[#29364a]"
+                        className="rounded-xl border border-[#29464a] bg-[#102629] p-3 text-left transition-all hover:-translate-y-0.5 hover:border-primary/45 hover:bg-[#174142]"
                       >
-                        <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-violet-300/65">{suggestion.label}</span>
-                        <span className="mt-1.5 block text-[10px] leading-4 text-[#cbd6e5]">{suggestion.prompt}</span>
+                        <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-primary/65">{suggestion.label}</span>
+                        <span className="mt-1.5 block text-xs leading-relaxed text-foreground">{suggestion.prompt}</span>
                       </button>
                     ))}
                   </div>
@@ -479,8 +479,8 @@ export function DemoShell() {
                   onClick={() => handleModelSelection(mode)}
                   className={`flex w-full items-center justify-between rounded-lg border px-3 py-2.5 text-left text-[10px] transition-colors ${
                     mode === activeMode
-                      ? "border-violet-400/50 bg-violet-400/10 text-violet-100"
-                      : "border-[#2c3a50] bg-[#222d3f] text-[#aebbd0] hover:border-[#40516d] hover:bg-[#29364a]"
+                      ? "border-primary/50 bg-primary/10 text-foreground"
+                      : "border-[#29464a] bg-[#102629] text-[#a4bebd] hover:border-[#325558] hover:bg-[#174142]"
                   }`}
                 >
                   <span>
@@ -503,7 +503,7 @@ export function DemoShell() {
                   </span>
                   <span className={`size-1.5 rounded-full ${
                     modelHealth[mode] === "ok"
-                      ? mode === activeMode ? "bg-violet-300" : "bg-emerald-300"
+                      ? mode === activeMode ? "bg-primary" : "bg-emerald-300"
                       : modelHealth[mode] === "degraded"
                         ? "bg-amber-300"
                         : "bg-rose-300"
@@ -519,7 +519,7 @@ export function DemoShell() {
         {rightPanel === "metrics" && (
           <AILabPanel eyebrow="live" title="Metrics" side="right" onClose={() => setRightPanel(null)}>
             <MonitorPanel health={activeHealth} snapshot={chat.snapshot} embedded />
-            <div className="mt-5 divide-y divide-[#2c3a50] border-y border-[#2c3a50]">
+            <div className="mt-5 divide-y divide-[#29464a] border-y border-[#29464a]">
               <MetricRow label="Output tokens" value={`${chat.tokenStats?.tokens ?? 0}`} />
               <MetricRow
                 label="Context before"
@@ -557,7 +557,7 @@ export function DemoShell() {
 
         {rightPanel === "results" && (
           <AILabPanel eyebrow="run" title="Results" side="right" onClose={() => setRightPanel(null)}>
-            <div className="divide-y divide-[#2c3a50] border-y border-[#2c3a50]">
+            <div className="divide-y divide-[#29464a] border-y border-[#29464a]">
               <ResultRow
                 title="Latest inference"
                 detail={messageCount ? `${messageCount} messages across ${runCount} run${runCount === 1 ? "" : "s"}.` : "No inference has run yet."}
@@ -572,7 +572,7 @@ export function DemoShell() {
             <button
               type="button"
               onClick={handleClear}
-              className="mt-5 w-full rounded-lg border border-[#40516d] bg-[#222d3f] px-3 py-2.5 text-[10px] font-semibold text-[#cdd7e5] transition-colors hover:bg-[#29364a]"
+              className="mt-5 w-full rounded-lg border border-[#325558] bg-[#102629] px-3 py-2.5 text-[10px] font-semibold text-[#e8f7f5] transition-colors hover:bg-[#174142]"
             >
               Clear current run
             </button>
@@ -586,8 +586,8 @@ export function DemoShell() {
 function MetricRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between py-3 text-[10px]">
-      <span className="text-[#9aa8bc]">{label}</span>
-      <strong className="font-mono font-semibold text-[#e8eef7]">{value}</strong>
+      <span className="text-[#a4bebd]">{label}</span>
+      <strong className="font-mono font-semibold text-[#e8f7f5]">{value}</strong>
     </div>
   );
 }
@@ -595,7 +595,7 @@ function MetricRow({ label, value }: { label: string; value: string }) {
 function ResultRow({ title, detail, success = false }: { title: string; detail: string; success?: boolean }) {
   return (
     <div className="py-3">
-      <p className="text-[10px] font-semibold text-[#e8eef7]">{title}</p>
+      <p className="text-[10px] font-semibold text-[#e8f7f5]">{title}</p>
       <p className={`mt-1 text-[9px] leading-4 ${success ? "text-emerald-300" : "text-[#718096]"}`}>{detail}</p>
     </div>
   );

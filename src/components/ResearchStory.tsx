@@ -38,15 +38,15 @@ const claims = [
 
 export default function ResearchStory() {
   return (
-    <section id="research" className="site-section scroll-mt-24 border-b border-white/[0.055]">
+    <section id="research" className="site-section scroll-mt-24 border-b border-border bg-sidebar">
       <div className="site-shell">
         <SectionHeading
           eyebrow="Research / source of truth"
-          title={<>Deterministic routing.<br className="hidden sm:block" /> Claims kept precise.</>}
+          title="How TR-HASH works"
           description="Our published preprint documents the audited TR-Hash 492.1M/20B checkpoint — a separate release from the newer TR-HASH MoE 200M lineage, whose 130B base, refinement checkpoint and full SFT are now published. See /models for every current checkpoint and its exact status."
           action={
             <div className="flex flex-wrap gap-3">
-              <Button className="bg-white text-black hover:bg-white/85" asChild>
+              <Button className="bg-primary text-primary-foreground" asChild>
                 <a href="/ai-lab">Try the 200M chat</a>
               </Button>
               <Button variant="outline" className="border-white/12 bg-white/[0.03]" asChild>
@@ -69,16 +69,16 @@ export default function ResearchStory() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.45, delay: index * 0.05 }}
-                className={`group min-h-[300px] rounded-2xl border p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6 xl:min-h-[350px] ${claim.accent}`}
+                className={`group min-h-0 rounded-2xl border p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6 ${claim.accent}`}
               >
                 <div className="flex items-center justify-between">
                   <p className="font-mono text-[9px] uppercase tracking-[0.22em] opacity-60">{claim.code}</p>
                   <Icon className="size-4 opacity-70" />
                 </div>
-                <h3 className="mt-16 text-xl font-medium leading-tight tracking-[-0.025em] text-white sm:text-2xl xl:mt-24">
+                <h3 className="mt-7 text-xl font-medium leading-tight tracking-[-0.025em] text-white sm:text-2xl">
                   {claim.title}
                 </h3>
-                <p className="mt-4 text-sm leading-6 text-white/48">{claim.text}</p>
+                <p className="mt-4 text-sm leading-6 text-muted-foreground">{claim.text}</p>
               </motion.article>
             );
           })}
@@ -94,7 +94,7 @@ export default function ResearchStory() {
               <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/30">what the result does not claim</p>
             </div>
           </div>
-          <ul className="grid gap-2 text-xs leading-5 text-white/48 md:grid-cols-3">
+          <ul className="grid gap-2 text-xs leading-5 text-muted-foreground md:grid-cols-3">
             <li className="rounded-xl border border-white/[0.055] bg-black/15 p-3">One architecture and one seed do not establish superiority over dense or learned routing.</li>
             <li className="rounded-xl border border-white/[0.055] bg-black/15 p-3">The audit proves marginal expert balance, not uniformity over every ordered expert pair.</li>
             <li className="rounded-xl border border-white/[0.055] bg-black/15 p-3">Published benchmark results are tied to their stated checkpoints and evaluation protocols. They do not establish architectural superiority without matched baselines, multiple seeds and contamination audits.</li>

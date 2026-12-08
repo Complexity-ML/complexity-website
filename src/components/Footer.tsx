@@ -55,15 +55,15 @@ const groups = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.07] bg-[#07090c]">
+    <footer className="border-t border-white/[0.07] bg-sidebar">
       <div className="site-shell py-12 sm:py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.65fr] lg:gap-16">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
               <LogoMark className="size-10" />
-              <span className="font-semibold tracking-[0.08em]">COMPLEXITY</span>
+              <span className="font-semibold tracking-tight">Complexity AI</span>
             </Link>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-white/42 sm:text-base">
+            <p className="mt-6 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
               Open-source AI research for efficient, inspectable transformer architectures and executable model tooling.
             </p>
             <p className="mt-8 font-mono text-[9px] uppercase tracking-[0.2em] text-white/22">Paris · France · Open science</p>
@@ -82,7 +82,7 @@ export default function Footer() {
                           href={link.href}
                           target={external ? "_blank" : undefined}
                           rel={external ? "noopener noreferrer" : undefined}
-                          className="group inline-flex items-center gap-1.5 text-sm text-white/48 transition-colors hover:text-white"
+                          className="group inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-white"
                         >
                           {link.label}
                           {external && <ArrowUpRight className="size-3 opacity-35 group-hover:opacity-100" />}

@@ -57,19 +57,20 @@ export function ChatInput({
   };
 
   return (
-    <div className="relative z-10 bg-gradient-to-t from-[#111722] via-[#111722]/96 to-transparent px-3 pb-2 pt-10 sm:px-6">
+    <div className="relative z-10 bg-gradient-to-t from-background via-background/95 to-transparent px-3 pb-2 pt-10 sm:px-6">
       <div className="mx-auto w-full max-w-[720px] min-w-0">
-        <div className="rounded-[15px] border border-[#40516d] bg-[#1b2433]/98 p-2 shadow-[0_18px_44px_rgba(0,0,0,.3)] backdrop-blur-2xl transition-colors focus-within:border-violet-300/50">
+        <div className="rounded-[15px] border border-border bg-sidebar p-2 shadow-[0_18px_44px_rgba(0,0,0,.3)] backdrop-blur-2xl transition-colors focus-within:border-primary/60">
           <div className="flex items-end gap-2">
           <Textarea
             ref={inputRef}
+            aria-label="Prompt"
             value={input}
             onChange={(e) => onInputChange(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={unavailableReason || "Continue the text…"}
             disabled={!!unavailableReason}
             rows={1}
-            className="field-sizing-fixed h-[38px] min-h-[38px] max-h-[88px] resize-none overflow-x-hidden overflow-y-auto break-words border-0 bg-transparent px-2 py-2.5 text-[11px] text-[#e8eef7] shadow-none [overflow-wrap:anywhere] placeholder:text-[#738198] focus-visible:ring-0"
+            className="field-sizing-fixed h-[38px] min-h-[38px] max-h-[88px] resize-none overflow-x-hidden overflow-y-auto break-words border-0 bg-transparent px-2 py-2.5 text-base text-foreground sm:text-sm shadow-none [overflow-wrap:anywhere] placeholder:text-muted-foreground focus-visible:ring-0"
             onInput={(e) => {
               const target = e.target as HTMLTextAreaElement;
               target.style.height = "auto";
@@ -79,17 +80,19 @@ export function ChatInput({
           {streaming || loading ? (
             <Button
               onClick={onStop}
+              aria-label="Stop generation"
               size="icon"
-              className="size-[38px] shrink-0 rounded-[10px] bg-violet-500 text-white shadow-[0_7px_18px_rgba(124,108,242,.25)] hover:bg-violet-400"
+              className="size-[38px] shrink-0 rounded-[10px] bg-secondary text-primary hover:bg-accent"
             >
               <Square className="size-4" />
             </Button>
           ) : (
             <Button
               onClick={onSend}
+              aria-label="Send prompt"
               disabled={!input.trim() || loading || !!unavailableReason}
               size="icon"
-              className="size-[38px] shrink-0 rounded-[10px] bg-gradient-to-br from-[#7c6cf2] to-[#9a80ff] text-white shadow-[0_7px_18px_rgba(124,108,242,.25)] hover:brightness-110"
+              className="size-[38px] shrink-0 rounded-[10px] bg-primary text-primary-foreground hover:bg-primary/85"
             >
               <SendHorizonal className="size-4" />
             </Button>

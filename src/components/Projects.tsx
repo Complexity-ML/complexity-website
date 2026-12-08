@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Blocks, Box, Braces, Cpu, Github, Network, ScanSearch } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-import { Badge } from "@/components/ui/badge";
 
 const projects = [
   {
@@ -14,9 +13,8 @@ const projects = [
     href: "/ai-lab?model=v1",
     source: "https://huggingface.co/AETHORIA-AI/TR-HASH-MoE-200M-160B-SFT",
     icon: Network,
-    tone: "emerald",
     featured: true,
-    span: "xl:col-span-7 xl:min-h-[400px]",
+    span: "xl:col-span-6",
   },
   {
     title: "LABO AI",
@@ -26,9 +24,8 @@ const projects = [
     href: "/labo-ai",
     source: "https://github.com/Complexity-ML/labo-ai",
     icon: Blocks,
-    tone: "violet",
     featured: true,
-    span: "xl:col-span-5 xl:min-h-[400px]",
+    span: "xl:col-span-6",
   },
   {
     title: "TR-HASH Vision v8 Demo",
@@ -37,7 +34,6 @@ const projects = [
     tags: ["2.53M parameters", "COCO", "Random 100"],
     href: "https://huggingface.co/spaces/Pacific-i64/TR-HASH-Vision-v8-ComfyUI",
     icon: ScanSearch,
-    tone: "cyan",
     span: "xl:col-span-3",
   },
   {
@@ -47,7 +43,6 @@ const projects = [
     tags: ["Inference", "CUDA", "API"],
     href: "https://github.com/Complexity-ML/TR-Hash-i64",
     icon: Cpu,
-    tone: "sky",
     span: "xl:col-span-3",
   },
   {
@@ -57,7 +52,6 @@ const projects = [
     tags: ["Models", "Datasets", "Spaces"],
     href: "https://huggingface.co/AETHORIA-AI",
     icon: Box,
-    tone: "amber",
     span: "xl:col-span-3",
   },
   {
@@ -67,19 +61,9 @@ const projects = [
     tags: ["PyTorch", "TR-Hash 200M", "Full SFT"],
     href: "https://github.com/Complexity-ML/complexity-framework",
     icon: Braces,
-    tone: "rose",
     span: "xl:col-span-3",
   },
 ];
-
-const tones: Record<string, string> = {
-  violet: "border-violet-400/20 bg-violet-400/[0.05] text-violet-200",
-  cyan: "border-cyan-400/20 bg-cyan-400/[0.05] text-cyan-100",
-  emerald: "border-emerald-400/20 bg-emerald-400/[0.05] text-emerald-200",
-  sky: "border-sky-400/20 bg-sky-400/[0.05] text-sky-200",
-  amber: "border-amber-400/20 bg-amber-400/[0.05] text-amber-200",
-  rose: "border-rose-400/20 bg-rose-400/[0.05] text-rose-200",
-};
 
 export default function Projects() {
   return (
@@ -87,8 +71,8 @@ export default function Projects() {
       <div className="site-shell">
         <SectionHeading
           eyebrow="Open-source stack"
-          title="Research that ships as artifacts."
-          description="Models, runtimes, experiments and visual tools share one objective: make advanced architecture work easier to inspect and reproduce."
+          title="Models and tools"
+          description="Download model weights, inspect the training code or try a model in your browser."
           action={
             <a className="inline-flex items-center gap-2 text-sm text-white/55 transition-colors hover:text-white" href="https://github.com/Complexity-ML" target="_blank" rel="noopener noreferrer">
               <Github className="size-4" />
@@ -111,24 +95,24 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.42, delay: index * 0.045 }}
-                className={`group relative flex min-h-[280px] flex-col overflow-hidden rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:brightness-110 sm:p-6 ${tones[project.tone]} ${project.span}`}
+                className={`group relative flex min-h-[220px] flex-col overflow-hidden rounded-lg border border-border bg-card p-5 transition-all duration-300 hover:border-primary/50 sm:p-6 ${project.span}`}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-11 place-items-center rounded-xl border border-current/20 bg-black/15">
+                  <span className="grid size-11 place-items-center rounded-xl border border-border bg-secondary text-primary">
                     <Icon className="size-5" />
                   </span>
                   <ArrowUpRight className="size-4 opacity-35 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-80" />
                 </div>
 
-                <div className="mt-auto pt-14">
+                <div className="mt-auto pt-8">
                   <p className="font-mono text-[9px] uppercase tracking-[0.2em] opacity-[0.48]">{project.kicker}</p>
                   <h3 className={`mt-2 font-semibold tracking-[-0.035em] text-white ${project.featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{project.title}</h3>
-                  <p className={`mt-3 max-w-xl leading-6 text-white/48 ${project.featured ? "text-sm sm:text-base" : "text-sm"}`}>{project.description}</p>
+                  <p className={`mt-3 max-w-xl leading-6 text-muted-foreground ${project.featured ? "text-sm sm:text-base" : "text-sm"}`}>{project.description}</p>
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
-                      <Badge key={tag} variant="outline" className="border-current/15 bg-black/10 text-[9px] font-normal text-current/70">
+                      <span key={tag} className="rounded border border-border px-2 py-1 text-[11px] text-muted-foreground">
                         {tag}
-                      </Badge>
+                      </span>
                     ))}
                   </div>
                 </div>

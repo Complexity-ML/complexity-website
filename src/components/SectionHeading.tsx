@@ -29,9 +29,7 @@ export default function SectionHeading({
     >
       <div className={cn("max-w-3xl", align === "center" && "mx-auto")}> 
         <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.26em] text-primary/85">
-          <span className="mr-2 text-primary/35">[</span>
           {eyebrow}
-          <span className="ml-2 text-primary/35">]</span>
         </p>
         <h2 className="text-balance text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl xl:text-[3.5rem] xl:leading-[1.02]">
           {title}

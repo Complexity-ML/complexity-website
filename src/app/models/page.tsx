@@ -13,7 +13,6 @@ type ModelLink = { label: string; href: string };
 type Model = {
   id: string;
   icon: typeof ScanSearch;
-  tone: "cyan" | "amber" | "emerald" | "violet";
   status?: string;
   name: string;
   kicker: string;
@@ -23,18 +22,10 @@ type Model = {
   links: ModelLink[];
 };
 
-const tones: Record<Model["tone"], { border: string; bg: string; text: string; statText: string }> = {
-  cyan: { border: "border-cyan-400/20", bg: "bg-cyan-400/[0.04]", text: "text-cyan-200", statText: "text-cyan-100" },
-  amber: { border: "border-amber-400/20", bg: "bg-amber-400/[0.04]", text: "text-amber-200", statText: "text-amber-100" },
-  emerald: { border: "border-emerald-400/20", bg: "bg-emerald-400/[0.04]", text: "text-emerald-200", statText: "text-emerald-100" },
-  violet: { border: "border-violet-400/20", bg: "bg-violet-400/[0.04]", text: "text-violet-200", statText: "text-violet-100" },
-};
-
 const models: Model[] = [
   {
     id: "200m",
     icon: Network,
-    tone: "violet",
     status: "Released · Full SFT live",
     name: "TR-HASH MoE 200M — ≈162B source",
     kicker: "130B pretrain → 32.07B refinement → full SFT",
@@ -67,7 +58,6 @@ const models: Model[] = [
   {
     id: "100m-agentic",
     icon: Bot,
-    tone: "emerald",
     status: "Released · Agentic SFT live",
     name: "TR-HASH MoE 100M Agentic",
     kicker: "125B pretraining lineage → refinement checkpoint → full SFT",
@@ -97,7 +87,6 @@ const models: Model[] = [
   {
     id: "vision-v8",
     icon: ScanSearch,
-    tone: "cyan",
     name: "TR-HASH Vision v8",
     kicker: "Compact object detection",
     stats: [
@@ -120,7 +109,6 @@ const models: Model[] = [
   {
     id: "500m",
     icon: Box,
-    tone: "amber",
     name: "TR-HASH-MOE 500M",
     kicker: "First end-to-end pretrain — the guinea pig",
     stats: [
@@ -145,22 +133,21 @@ export default function ModelsPage() {
     <main className="min-h-screen overflow-hidden">
       <Navigation />
 
-      <section className="relative border-b border-white/[0.06] pb-16 pt-36 sm:pb-20 sm:pt-44 lg:pt-52">
+      <section className="relative border-b border-white/[0.06] pb-10 pt-28 sm:pb-12 sm:pt-36">
         <div className="hairline-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="site-shell relative z-10">
           <SectionHeading
-            eyebrow="Model releases"
-            title="Four releases, tracked honestly."
-            description="Every checkpoint below ships with the numbers that actually happened — including interrupted runs and experiments that did not pass promotion. The released 200M and 100M Agentic assistants, compact vision, and the first end-to-end pretrain."
+            eyebrow="Open models" className="mb-0 sm:mb-0"
+            title="Model releases"
+            description="Explore the released 200M assistant, the 100M Agentic model, compact vision and the first TR-HASH pretraining run."
           />
         </div>
       </section>
 
-      <section className="site-section">
+      <section className="py-8 sm:py-12">
         <div className="site-shell flex flex-col gap-6">
           {models.map((model, index) => {
             const Icon = model.icon;
-            const tone = tones[model.tone];
             return (
               <motion.div
                 key={model.id}
@@ -168,20 +155,20 @@ export default function ModelsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
-                className={`overflow-hidden rounded-2xl border ${tone.border} ${tone.bg} p-6 sm:p-8 lg:p-10`}
+                className={`overflow-hidden rounded-lg border border-border ${model.id === "200m" ? "bg-sidebar" : "bg-card"} p-6 sm:p-8 lg:p-10`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <span className={`grid size-11 shrink-0 place-items-center rounded-xl border ${tone.border} bg-black/15`}>
-                      <Icon className={`size-5 ${tone.text}`} />
+                    <span className={`grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-secondary`}>
+                      <Icon className={`size-5 text-primary`} />
                     </span>
                     <div>
-                      <p className={`font-mono text-[9px] uppercase tracking-[0.2em] ${tone.text} opacity-70`}>{model.kicker}</p>
+                      <p className={`font-mono text-[9px] uppercase tracking-[0.2em] text-primary opacity-70`}>{model.kicker}</p>
                       <h3 className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">{model.name}</h3>
                     </div>
                   </div>
                   {model.status && (
-                    <Badge className={`border ${tone.border} ${tone.bg} ${tone.text}`}>
+                    <Badge className={`border border-border bg-secondary text-primary`}>
                       <CheckCircle2 className="size-3" /> {model.status}
                     </Badge>
                   )}
@@ -192,34 +179,34 @@ export default function ModelsPage() {
                     href={model.paper.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group mt-6 flex items-center justify-between gap-5 rounded-xl border border-violet-300/25 bg-violet-400/[0.09] p-4 transition-colors hover:border-violet-200/50 hover:bg-violet-400/[0.14] sm:p-5"
+                    className="group mt-6 flex items-center justify-between gap-5 rounded-xl border border-border bg-secondary p-4 transition-colors hover:border-primary/50 hover:bg-accent sm:p-5"
                   >
                     <div className="flex min-w-0 items-start gap-3.5">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-violet-300/25 bg-violet-300/[0.09] text-violet-100">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-card text-primary">
                         <BookOpen className="size-4.5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-violet-200">Official preprint</p>
+                        <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-primary">Official preprint</p>
                         <p className="mt-1 text-sm font-medium leading-5 text-white/88 sm:text-base">{model.paper.title}</p>
-                        <p className="mt-2 truncate font-mono text-[10px] text-violet-200/75 sm:text-xs">DOI {model.paper.doi}</p>
+                        <p className="mt-2 truncate font-mono text-[10px] text-muted-foreground sm:text-xs">DOI {model.paper.doi}</p>
                       </div>
                     </div>
-                    <ArrowUpRight className="size-5 shrink-0 text-violet-200/60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-100" />
+                    <ArrowUpRight className="size-5 shrink-0 text-primary/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                   </a>
                 )}
 
                 <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
                   {model.stats.map((stat) => (
                     <div key={stat.label} className="rounded-xl border border-white/[0.07] bg-black/15 p-4">
-                      <p className={`font-mono text-xl tracking-[-0.03em] sm:text-2xl ${tone.statText}`}>{stat.value}</p>
-                      <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-white/35">{stat.label}</p>
+                      <p className={`font-mono text-xl tracking-[-0.03em] sm:text-2xl text-primary`}>{stat.value}</p>
+                      <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{stat.label}</p>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-6 space-y-3">
                   {model.description.map((paragraph, paragraphIndex) => (
-                    <p key={paragraphIndex} className="max-w-3xl text-sm leading-7 text-white/52 sm:text-[15px]">
+                    <p key={paragraphIndex} className="max-w-3xl text-sm leading-7 text-muted-foreground sm:text-[15px]">
                       {paragraph}
                     </p>
                   ))}
@@ -235,7 +222,7 @@ export default function ModelsPage() {
                         href={link.href}
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
-                        className={`group inline-flex items-center gap-1.5 rounded-lg border ${tone.border} bg-black/15 px-3.5 py-2 text-xs font-medium text-white/70 transition-colors hover:text-white`}
+                        className={`group inline-flex items-center gap-1.5 rounded-lg border border-border bg-secondary px-3.5 py-2 text-xs font-medium text-white/70 transition-colors hover:text-white`}
                       >
                         {link.label}
                         <ArrowUpRight className="size-3.5 opacity-45 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-90" />

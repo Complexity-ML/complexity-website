@@ -22,12 +22,10 @@ import { cn } from "@/lib/utils";
 import LogoMark from "@/components/LogoMark";
 
 const NAV_LINKS = [
-  { href: "/#research", label: "Research" },
-  { href: "/#projects", label: "Projects" },
   { href: "/models", label: "Models" },
+  { href: "/#research", label: "Research" },
   { href: "/#benchmark", label: "Benchmarks" },
-  { href: "/i64", label: "Architecture" },
-  { href: "/labo-ai", label: "LABO AI", accent: true },
+  { href: "/labo-ai", label: "LABO AI" },
 ];
 
 export default function Navigation() {
@@ -54,20 +52,20 @@ export default function Navigation() {
       initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45 }}
-      className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-4 sm:pt-3"
+      className="fixed inset-x-0 top-0 z-50"
     >
       <div
         className={cn(
-          "mx-auto flex h-14 max-w-[132rem] items-center rounded-2xl border px-3 transition-all duration-300 sm:h-16 sm:px-4",
+          "site-shell flex h-[4.5rem] items-center border-b border-border transition-colors duration-300 sm:h-[5.25rem]",
           scrolled
-            ? "border-white/10 bg-[#0a0c11]/88 shadow-[0_18px_70px_rgba(0,0,0,.38)] backdrop-blur-2xl"
-            : "border-white/[0.07] bg-[#0a0c11]/55 backdrop-blur-xl",
+            ? "bg-background/95 backdrop-blur-xl"
+            : "bg-background/90 backdrop-blur-xl",
         )}
       >
         <Link href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
           <LogoMark className="size-8 rounded-lg transition-colors group-hover:bg-emerald-300/[0.12] sm:size-9" />
-          <span className="hidden text-sm font-semibold tracking-[0.08em] text-white sm:inline">
-            COMPLEXITY
+          <span className="truncate text-sm font-semibold tracking-tight text-foreground sm:text-base">
+            Complexity AI
           </span>
         </Link>
 
@@ -77,9 +75,8 @@ export default function Navigation() {
               key={link.href}
               href={link.href}
               className={cn(
-                "rounded-lg px-3 py-2 text-xs font-medium text-white/52 transition-colors hover:bg-white/[0.055] hover:text-white",
+                "rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-white/[0.055] hover:text-white",
                 isActive(link.href) && "bg-white/[0.07] text-white",
-                link.accent && "text-violet-300 hover:text-violet-200",
               )}
             >
               {link.label}
@@ -88,21 +85,19 @@ export default function Navigation() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5">
-          <Button variant="ghost" size="icon" className="hidden text-violet-300/75 hover:text-violet-200 sm:inline-flex" asChild>
+          <Button variant="ghost" size="icon" className="hidden text-muted-foreground hover:text-primary xl:inline-flex" asChild>
             <a href="https://discord.gg/EyDqXqpxWu" target="_blank" rel="noopener noreferrer" aria-label="Join the AETHORIA AI Discord community">
               <FaDiscord className="size-[18px]" />
             </a>
           </Button>
           <Button
             size="sm"
-            className="group hidden h-10 rounded-xl bg-white px-2.5 pr-4 text-black shadow-[0_8px_28px_rgba(139,92,246,.16)] hover:bg-violet-50 md:inline-flex"
+            className="hidden h-10 rounded-md px-3 sm:inline-flex"
             asChild
           >
-            <Link href="/ai-lab">
-              <span className="flex size-6 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-sm transition-transform group-hover:scale-105">
-                <Sparkles className="size-3.5" />
-              </span>
-              Try the chat
+            <Link href="/ai-lab?model=v1">
+              <Sparkles className="size-3.5" aria-hidden="true" />
+              Try TR-HASH
             </Link>
           </Button>
 
@@ -147,11 +142,11 @@ export default function Navigation() {
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[min(21rem,90vw)] border-white/10 bg-[#0b0d12] p-0">
+            <SheetContent side="right" className="w-[min(21rem,90vw)] border-white/10 bg-background p-0">
               <SheetHeader className="border-b border-white/10 p-5">
                 <SheetTitle className="flex items-center gap-3 text-left">
                   <LogoMark className="size-9 rounded-lg" />
-                  COMPLEXITY
+                  Complexity AI
                 </SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-1 p-4">
@@ -165,7 +160,6 @@ export default function Navigation() {
                       )}
                     >
                       {link.label}
-                      {link.accent && <Sparkles className="size-4 text-violet-300" />}
                     </Link>
                   </SheetClose>
                 ))}
@@ -193,16 +187,14 @@ export default function Navigation() {
                   </SheetClose>
                 ) : null}
                 <SheetClose asChild>
-                  <Button className="group justify-center bg-white text-black hover:bg-violet-50" asChild>
-                    <Link href="/ai-lab">
-                      <span className="flex size-6 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-sm transition-transform group-hover:scale-105">
-                        <Sparkles className="size-3.5" />
-                      </span>
-                      Try the chat
+                  <Button className="justify-center" asChild>
+                    <Link href="/ai-lab?model=v1">
+                      <Sparkles className="size-3.5" aria-hidden="true" />
+                      Try TR-HASH
                     </Link>
                   </Button>
                 </SheetClose>
-                <Button variant="outline" className="mt-2 border-violet-400/20 bg-violet-400/[0.05] text-violet-200" asChild>
+                <Button variant="outline" className="mt-2 border-border bg-card text-primary" asChild>
                   <a href="https://discord.gg/EyDqXqpxWu" target="_blank" rel="noopener noreferrer">
                     <FaDiscord className="size-4" />
                     Join Discord

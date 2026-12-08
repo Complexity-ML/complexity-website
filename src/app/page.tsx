@@ -12,8 +12,8 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden">
       <Navigation />
       <Hero />
-      <ResearchStory />
       <Projects />
+      <ResearchStory />
       <Benchmark />
       <Publications />
       <About />
